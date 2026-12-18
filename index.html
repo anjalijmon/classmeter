@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassMeter | Attendance planner</title>
+<style>
+/* Sunshine, sky and meadow colours */
+:root{--ink:#203f4b;--blue:#285eae;--muted:#4b656d;--paper:#fffcf0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fffbed;color:var(--ink);font:16px/1.5 ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+main{width:min(1060px,92%);margin:auto}
+header,.row,.brand,.primary,.stepper,.tip{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0}
+a{color:inherit;text-decoration:none}
+.brand{font-weight:900;font-size:clamp(25px,4vw,34px);line-height:1;letter-spacing:-1.8px;gap:8px}
+.brand svg{width:42px}
+.brand span{color:#df5340}
+a,button,input{touch-action:manipulation}
+button,.primary{border:0;cursor:pointer;border-radius:30px;padding:11px 18px;background:#e0f1ec;color:#204d48;font:700 15px system-ui;transition:transform .2s,filter .2s}
+button:hover,.primary:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button:active,.primary:active{transform:scale(.97)}
+#motion{font-size:13px;background:#f2ecd8;color:#314e55}
+:focus-visible{outline:3px solid #255ebb;outline-offset:4px}
+h1:focus{outline:none}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.04em;font-weight:850;line-height:1.18}
+h2{font-size:clamp(22px,3vw,29px)}
+section,.card{background:white;border:1px solid #193b4d19;border-radius:26px;padding:clamp(20px,3vw,31px);min-width:0;box-shadow:0 4px 0 #71533010}
+#overview{position:relative;isolation:isolate;overflow:hidden;border:0;display:flex;align-items:center;aspect-ratio:3/1;min-height:290px;background:#a1def0;padding:clamp(20px,4vw,48px);margin-bottom:32px;border-radius:32px}
+.valley{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* Each flower rotates around the point where its stem meets the ground. */
+.breeze{transform-box:view-box;transform-origin:0px 22px;animation:wind 4.7s ease-in-out infinite}
+@keyframes wind{0%,100%{transform:rotate(-7deg)}36%{transform:rotate(13deg)}58%{transform:rotate(4deg)}76%{transform:rotate(9deg)}}
+#pipSpot{position:absolute;width:18%;right:25%;bottom:2%;z-index:1}
+#talkPip{display:block;width:100%;background:transparent;padding:0;line-height:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#talkPip .pip{display:block;width:100%;pointer-events:none}
+#talkPip:active{transform:scale(.92)}
+#pipChat{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:210px;pointer-events:none}
+#pipChat span{overflow-wrap:anywhere;display:block;position:relative;padding:11px 14px;text-align:center;border-radius:22px;background:#fffef5;border:2px solid #fff;box-shadow:0 5px 0 #21445720;color:#244558;font-size:14px;line-height:1.35;font-weight:750;transform-origin:50% 100%;animation:popIn .32s ease-out}
+#pipChat span:after{content:"";position:absolute;bottom:-9px;left:46%;width:16px;height:16px;transform:rotate(45deg);background:#fffef5;border-radius:0 0 4px}
+@keyframes popIn{0%{opacity:0;transform:scale(.52) rotate(-5deg)}72%{transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:scale(1)}}
+.weather{background:#fffef4ef;padding:24px 30px;border-radius:26px;box-shadow:0 6px 0 #275e661a;min-width:34%;border:2px solid #fffff9}
+#homeTitle,#scope{font-size:17px;letter-spacing:-.02em;font-weight:750}
+#overallRate,#rate{font-weight:900;letter-spacing:-.065em;line-height:1.2;font-size:clamp(48px,6vw,75px);margin:5px 0}
+#summary,small,footer{font-size:14px;color:var(--muted)}
+.track{height:11px;background:#2344571c;border-radius:15px;position:relative;margin:10px 0}
+#overallBar,#bar,.progress{border-radius:inherit;height:100%;background:#19967e;transition:width .55s ease-out}
+#mark{position:absolute;top:-4px;height:19px;width:3px;background:#203f4b;border-radius:3px}
+.primary,#save{background:var(--blue);color:white;box-shadow:0 4px #163f81}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
+#cards:not(:empty),#empty,#notice:not(:empty){margin-top:20px}
+.card{--tint:#ffd6c6;--tone:#e46446;background:var(--tint);position:relative;overflow:hidden;transition:transform .22s;box-shadow:0 5px 0 var(--tone)}
+.card:nth-child(6n+2){--tint:#cff0ff;--tone:#4098d1}
+.card:nth-child(6n+3){--tint:#e1d6ff;--tone:#9570ce}
+.card:nth-child(6n+4){--tint:#ffea93;--tone:#d59927}
+.card:nth-child(6n+5){--tint:#c6efc9;--tone:#339a77}
+.card:nth-child(6n+6){--tint:#ffd3e5;--tone:#d96191}
+.card:hover{transform:translateY(-5px) rotate(-.6deg)}
+.card strong{flex:1;min-width:0;overflow-wrap:anywhere;font-size:22px;letter-spacing:-.04em;line-height:1.2}
+.card .track{margin:12px 0 17px;height:8px}
+.card .progress{background:var(--tone)}
+.card .score{font-size:38px;font-weight:900;letter-spacing:-.055em;margin-top:12px}
+.card small{color:#304955}
+.card .arrow{background:#fff9;width:33px;height:33px;display:grid;place-items:center;border-radius:50%;font-size:21px}
+.badge{font-size:13px;font-weight:750;color:#145242;background:#f2fff1;padding:5px 10px;border-radius:25px}
+.low{color:#8c3429;background:#fff6ec}
+#empty{background:#ffe8a1;text-align:center;border:2px dashed #dfae48}
+#empty p{margin:7px auto 14px;max-width:440px}
+#empty a{font-weight:750;color:#1d5094;text-decoration:underline;text-underline-offset:4px}
+#subjectPage{animation:arrive .4s ease-out}
+#back{color:#225896;font-weight:700}
+#title{font-size:clamp(34px,6vw,54px);overflow-wrap:anywhere;margin:12px 0 23px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+label{display:block;font-weight:650;margin:16px 0 5px;font-size:15px}
+input{width:100%;font:inherit;accent-color:#235da5}
+input:not([type=range]){font-size:19px;border:1.5px solid #c2d4d4;border-radius:14px;background:#fbfefa;color:inherit;padding:10px 13px}
+#heldHint{display:block;margin-top:5px}
+#remove{background:#ffebe1;color:#972e26}
+.saveActions,#forecast,#attendanceForecast{margin-top:20px}
+.saveActions{justify-content:flex-start}
+#saveMessage:not(:empty){margin-top:14px}
+#result{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#aee4ff,#e5f8ff 70%,#c8e8ae);min-height:290px}
+#target{background:#fff9e4;padding:6px 13px;border-radius:30px;font-weight:700;font-size:14px}
+#result .track{margin:15px 0 24px}
+#answer{font-size:clamp(23px,3vw,30px)}
+#detail{margin:10px 0}
+.tip{margin-top:16px;justify-content:center}
+.tip .pip{width:29%;max-width:140px;flex:none}
+#quip{background:#fffef4;padding:14px;border-radius:20px 20px 20px 3px;font-weight:650}
+#quip:empty{display:none}
+#forecast section:first-child{background:#ffddcf}
+#attendanceForecast{background:#d9edc2}
+#forecast h2{margin-bottom:6px}
+#forecast small{color:#3d535b}
+.stepper{margin:8px 0}
+.stepper button{background:#fff9ef;border-radius:50%;padding:0;width:44px;height:44px;font-size:23px}
+#missed,#thenCount{max-width:108px;text-align:center}
+#missResult{display:grid;min-width:0}
+#prediction,#missRate{font-weight:850;letter-spacing:-.045em;font-size:clamp(22px,4vw,35px)}
+#planMessage:not(:empty){background:#fffbe6;margin-top:14px;padding:14px;border-radius:15px}
+input[type=range]{cursor:pointer;margin:16px 0}
+footer{max-width:680px;text-align:center;margin:auto;padding:32px 0}
+#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border-radius:32px;background:#184d47;color:white;font-weight:bold;padding:12px 24px;box-shadow:0 6px 18px #24394a33;pointer-events:none}
+#toast.pop{animation:arrive .3s ease-out}
+.rotor{transform-origin:0 0;animation:spin 20s linear infinite}
+.drift{animation:clouds 26s ease-in-out infinite alternate}
+.blink{transform-origin:89px 77px;animation:blink 4.8s infinite}
+.wave{transform-origin:49px 137px;animation:wave 4.6s ease-in-out infinite}
+.hop{animation:bob 3.5s ease-in-out infinite}
+#overview:hover .hop{animation:bob .85s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes clouds{from{transform:translateX(-24px)}to{transform:translateX(55px)}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@keyframes wave{0%,10%,24%,38%,100%{transform:rotate(0)}17%,31%{transform:rotate(30deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes arrive{from{opacity:0;translate:0 10px}}
+.paused *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){body:not(.moving) *{animation:none!important;transition:none!important}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.weather{padding:18px 20px}#overview{min-height:265px}#pipSpot{width:22%;right:18%}}
+@media(max-width:600px){#overview{min-height:338px;padding:18px;align-items:flex-start;margin-bottom:24px}.valley{width:200%;left:auto;right:-14%}.weather{min-width:0;max-width:88%;padding:15px 18px}#overallRate{font-size:44px}#pipSpot{width:min(35%,130px);right:6%;bottom:3%}
+#pipChat{bottom:24%;left:auto;right:calc(100% + 8px);transform:none;width:min(205px,46vw)}
+#pipChat span{font-size:13px;padding:10px;transform-origin:right center}
+#pipChat span:after{left:auto;right:-6px;bottom:35%;width:12px;height:12px}
+#overview{min-height:355px}#summary{font-size:13px}#homeTitle{font-size:15px}.primary,#motion{padding:10px 13px}.brand{gap:4px}.brand svg{width:33px}#cards{grid-template-columns:1fr}.tip{gap:7px}#quip{font-size:14px}#thenCount{margin-top:6px}#motion{font-size:12px}#forecast .row{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="#home" class="brand"><svg viewBox="0 0 50 50" aria-hidden="true"><g stroke="#ed8535" stroke-width="4" stroke-linecap="round"><path d="M25 3v4" transform="rotate(0 25 25)"/><path d="M25 3v4" transform="rotate(45 25 25)"/><path d="M25 3v4" transform="rotate(90 25 25)"/><path d="M25 3v4" transform="rotate(135 25 25)"/><path d="M25 3v4" transform="rotate(180 25 25)"/><path d="M25 3v4" transform="rotate(225 25 25)"/><path d="M25 3v4" transform="rotate(270 25 25)"/><path d="M25 3v4" transform="rotate(315 25 25)"/></g><circle cx="25" cy="25" r="15" fill="#ffcb41"/><path stroke="#503629" stroke-width="2.5" stroke-linecap="round" fill="none" d="M19 22v2m12-2v2m-10 5q4 5 8 0"/></svg><div>Class<span>Meter</span></div></a><button id="motion">Pause motion</button></header>
+
+<div id="dashboard">
+  <section id="overview"><svg class="valley" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="skyDay" x2="0" y2="1"><stop stop-color="#64c9f3"/><stop offset=".57" stop-color="#c1edff"/><stop offset=".75" stop-color="#fff5cc"/></linearGradient>
+<linearGradient id="grass" x2="0.13" y2="1"><stop stop-color="#c6dc56"/><stop offset="1" stop-color="#44a973"/></linearGradient>
+<g id="puff"><path d="M0 0Q-10-20 21-21Q28-49 58-39C66-99 162-105 168-51Q210-72 223-30Q258-32 263-9Q295-9 310 0Z" fill="#fffef0"/><path d="M5 0Q46-14 65-9Q90-33 128-18Q158-58 194-24Q217-23 226-10L300 0Z" fill="#def4f7"/></g>
+<g id="tree"><path fill="#2b8567" d="M0 0Q-38 0-21-55Q-19-84-3-95Q12-100 20-50Q39-3 0 0"/><path fill="#67b857" d="M-6-5Q-39-17-15-73Q1-116 10-75L-1-48L7-52L-8-23Z"/><path d="M0 9L-2-43" stroke="#426953" stroke-width="4"/></g>
+<g id="daisy"><path d="M0 22Q-3 8 0 0" stroke="#448447" stroke-width="2" fill="none"/><path d="M0 18Q4 7 13 9Q9 16 0 18" fill="#68ab41"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(0)"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(60)"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(120)"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(180)"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(240)"/><ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(300)"/><circle r="4" fill="#ffb32c"/></g>
+<g id="villa"><path d="M0 0v-28l16-15 16 15V0" fill="#fff0be"/><path d="M32 0v-28h46V0" fill="#e9a778"/><path d="M-6-25L13-48H63L83-25H32L15-41L2-25Z" fill="#d85942"/><path d="M10 0v-17h10V0M40-10v-9h8v9m11 0v-9h8v9" fill="#416476"/></g>
+</defs>
+<path fill="url(#skyDay)" d="M0 0h1200v400H0z"/>
+<circle cx="750" cy="86" r="69" fill="#fff6aa" opacity=".26"/><circle cx="750" cy="86" r="52" fill="#fff49b"/>
+<g class="drift"><use href="#puff" transform="translate(-100 109) rotate(0) scale(1.25)"/><use href="#puff" transform="translate(418 90) rotate(0) scale(0.55)"/><use href="#puff" transform="translate(575 142) rotate(0) scale(0.8)"/><use href="#puff" transform="translate(900 98) rotate(0) scale(1.25)"/><use href="#puff" transform="translate(240 160) rotate(0) scale(0.85)"/></g>
+<path d="M0 201L180 167L320 185L449 161L515 183L615 161L689 193L790 149Q825 123 867 148L950 171L1110 129L1200 162V300H0" fill="#85b9cd"/>
+<path fill="#559fa6" d="M0 217Q320 69 590 216Q690 178 760 198Q843 146 920 182Q1111 111 1200 182V280H0"/>
+<path d="M0 230Q286 143 557 225T998 201Q1060 176 1200 179V310H0" fill="#65b783"/>
+<path d="M0 242Q359 205 568 243Q778 211 1012 238L1200 218V400H0" fill="#b1d658"/>
+<path d="M0 252Q530 236 816 263Q584 269 643 297L890 375H0Z" fill="#68c7db"/>
+<path d="M360 274h225m-186 11h167m20-20h103m-571 12h95" stroke="#ecffdd" stroke-width="4" stroke-linecap="round"/>
+<use href="#villa" transform="translate(746 242) rotate(0) scale(0.24)"/><use href="#villa" transform="translate(560 238) rotate(0) scale(0.18)"/><use href="#villa" transform="translate(447 239) rotate(0) scale(0.33)"/><use href="#villa" transform="translate(584 239) rotate(0) scale(0.27)"/><use href="#villa" transform="translate(620 237) rotate(0) scale(0.23)"/><use href="#villa" transform="translate(536 242) rotate(0) scale(0.18)"/><use href="#villa" transform="translate(787 245) rotate(0) scale(0.34)"/><use href="#villa" transform="translate(748 236) rotate(0) scale(0.29)"/><use href="#villa" transform="translate(810 241) rotate(0) scale(0.17)"/><use href="#villa" transform="translate(750 242) rotate(0) scale(0.27)"/><use href="#villa" transform="translate(420 245) rotate(0) scale(0.31)"/><use href="#villa" transform="translate(543 237) rotate(0) scale(0.26)"/><use href="#villa" transform="translate(726 245) rotate(0) scale(0.23)"/><use href="#villa" transform="translate(774 243) rotate(0) scale(0.2)"/><use href="#villa" transform="translate(464 241) rotate(0) scale(0.25)"/><use href="#tree" transform="translate(739 243) rotate(0) scale(0.59)"/><use href="#tree" transform="translate(768 243) rotate(0) scale(0.71)"/><use href="#tree" transform="translate(733 246) rotate(0) scale(0.86)"/><use href="#tree" transform="translate(1016 248) rotate(0) scale(0.85)"/><use href="#tree" transform="translate(849 246) rotate(0) scale(0.4)"/><use href="#tree" transform="translate(1045 246) rotate(0) scale(0.86)"/><use href="#tree" transform="translate(862 243) rotate(0) scale(0.43)"/><use href="#tree" transform="translate(855 246) rotate(0) scale(0.51)"/><use href="#tree" transform="translate(1100 251) rotate(0) scale(0.37)"/><use href="#tree" transform="translate(807 245) rotate(0) scale(0.59)"/><use href="#tree" transform="translate(848 250) rotate(0) scale(0.31)"/><use href="#tree" transform="translate(1055 249) rotate(0) scale(0.64)"/><use href="#tree" transform="translate(760 246) rotate(0) scale(0.81)"/><use href="#tree" transform="translate(778 241) rotate(0) scale(0.65)"/><g transform="translate(943 146)">
+<path fill="#fff2ca" d="M-42 106L-25 0H25L42 106Z"/><path fill="#f1b88d" d="M11 0H25L42 106H13Z"/>
+<path fill="#b7473a" d="M-35 0Q-24-34 0-38Q28-31 35 0Z"/><path fill="#ed7150" d="M-35 0Q-24-34 0-38Q15-23 15 0Z"/>
+<path fill="#93513a" d="M-12 106V82A12 12 0 0 1 12 82V106"/><path d="M-11 45V30H5V45Z" fill="#49697a"/>
+<g class="rotor"><g transform="rotate(23)"><path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/><path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/><path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/></g><g transform="rotate(113)"><path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/><path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/><path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/></g><g transform="rotate(203)"><path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/><path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/><path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/></g><g transform="rotate(293)"><path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/><path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/><path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/></g><circle r="10" fill="#974734"/><circle r="5" fill="#ffd368"/></g></g>
+<path d="M0 276Q315 245 603 310Q980 191 1200 244V400H0" fill="url(#grass)"/>
+<path d="M958 240Q754 261 837 280T690 400H545Q863 298 783 282T958 240" fill="#fbe49e"/>
+<path d="M0 271Q266 235 593 353L560 400H0M1200 265Q917 266 707 400H1200Z" fill="url(#grass)"/>
+<path d="M866 332l4 -10" stroke="#f2ed72" stroke-width="3"/><path d="M370 394l-2 -3" stroke="#82c049" stroke-width="3"/><path d="M464 328l-4 -8" stroke="#cde654" stroke-width="3"/><path d="M128 324l-7 -5" stroke="#f2ed72" stroke-width="3"/><path d="M160 317l-4 -5" stroke="#cde654" stroke-width="3"/><path d="M977 293l-4 -12" stroke="#429f63" stroke-width="3"/><path d="M1005 300l-3 -11" stroke="#cde654" stroke-width="3"/><path d="M437 386l-1 -7" stroke="#82c049" stroke-width="3"/><path d="M1043 384l5 -5" stroke="#429f63" stroke-width="3"/><path d="M1164 368l-7 -6" stroke="#f2ed72" stroke-width="3"/><path d="M961 357l2 -12" stroke="#f2ed72" stroke-width="3"/><path d="M499 335l-2 -7" stroke="#f2ed72" stroke-width="3"/><path d="M258 293l-1 -4" stroke="#429f63" stroke-width="3"/><path d="M418 301l5 -11" stroke="#f2ed72" stroke-width="3"/><path d="M383 400l0 -3" stroke="#cde654" stroke-width="3"/><path d="M103 308l-3 -11" stroke="#82c049" stroke-width="3"/><path d="M193 351l2 -11" stroke="#cde654" stroke-width="3"/><path d="M1029 306l-1 -6" stroke="#82c049" stroke-width="3"/><path d="M17 324l-4 -11" stroke="#82c049" stroke-width="3"/><path d="M501 356l-6 -12" stroke="#f2ed72" stroke-width="3"/><path d="M266 286l2 -10" stroke="#f2ed72" stroke-width="3"/><path d="M917 293l3 -5" stroke="#429f63" stroke-width="3"/><path d="M1174 388l0 -8" stroke="#cde654" stroke-width="3"/><path d="M129 343l-2 -8" stroke="#cde654" stroke-width="3"/><path d="M998 304l2 -6" stroke="#82c049" stroke-width="3"/><path d="M456 373l-2 -4" stroke="#429f63" stroke-width="3"/><path d="M337 377l-1 -10" stroke="#429f63" stroke-width="3"/><path d="M860 313l-7 -5" stroke="#f2ed72" stroke-width="3"/><path d="M1078 339l1 -3" stroke="#f2ed72" stroke-width="3"/><path d="M914 388l-4 -7" stroke="#f2ed72" stroke-width="3"/><path d="M226 299l5 -6" stroke="#429f63" stroke-width="3"/><path d="M1129 381l4 -12" stroke="#cde654" stroke-width="3"/><path d="M529 315l1 -3" stroke="#82c049" stroke-width="3"/><path d="M114 376l0 -4" stroke="#f2ed72" stroke-width="3"/><path d="M500 402l5 -11" stroke="#429f63" stroke-width="3"/><path d="M307 294l4 -3" stroke="#82c049" stroke-width="3"/><path d="M50 384l1 -7" stroke="#cde654" stroke-width="3"/><path d="M5 334l3 -4" stroke="#f2ed72" stroke-width="3"/><path d="M195 295l-5 -12" stroke="#82c049" stroke-width="3"/><path d="M361 282l1 -7" stroke="#cde654" stroke-width="3"/><path d="M92 327l4 -12" stroke="#f2ed72" stroke-width="3"/><path d="M1008 362l-5 -8" stroke="#cde654" stroke-width="3"/><path d="M409 355l-2 -7" stroke="#82c049" stroke-width="3"/><path d="M943 348l-5 -4" stroke="#cde654" stroke-width="3"/><path d="M890 330l3 -12" stroke="#cde654" stroke-width="3"/><path d="M892 390l-5 -4" stroke="#f2ed72" stroke-width="3"/><path d="M286 396l3 -9" stroke="#82c049" stroke-width="3"/><path d="M290 394l-3 -10" stroke="#cde654" stroke-width="3"/><path d="M366 314l-2 -4" stroke="#f2ed72" stroke-width="3"/><path d="M145 343l-5 -9" stroke="#f2ed72" stroke-width="3"/><path d="M1064 351l-7 -3" stroke="#82c049" stroke-width="3"/><path d="M520 344l4 -10" stroke="#f2ed72" stroke-width="3"/><path d="M990 393l-6 -10" stroke="#cde654" stroke-width="3"/><path d="M1101 330l2 -9" stroke="#429f63" stroke-width="3"/><path d="M500 280l4 -7" stroke="#f2ed72" stroke-width="3"/><path d="M916 282l-1 -5" stroke="#cde654" stroke-width="3"/><path d="M117 308l4 -11" stroke="#cde654" stroke-width="3"/><path d="M1127 285l1 -11" stroke="#429f63" stroke-width="3"/><path d="M384 359l-5 -5" stroke="#cde654" stroke-width="3"/><path d="M395 281l5 -10" stroke="#cde654" stroke-width="3"/><path d="M1004 304l-6 -12" stroke="#cde654" stroke-width="3"/><path d="M327 306l4 -10" stroke="#429f63" stroke-width="3"/><path d="M480 319l0 -12" stroke="#cde654" stroke-width="3"/><path d="M101 342l-1 -10" stroke="#82c049" stroke-width="3"/><path d="M195 318l-3 -11" stroke="#82c049" stroke-width="3"/><path d="M105 397l-6 -4" stroke="#429f63" stroke-width="3"/><path d="M939 332l1 -11" stroke="#cde654" stroke-width="3"/><path d="M947 361l-3 -9" stroke="#cde654" stroke-width="3"/><path d="M73 389l1 -3" stroke="#cde654" stroke-width="3"/><path d="M12 342l-6 -7" stroke="#82c049" stroke-width="3"/><path d="M347 315l2 -10" stroke="#cde654" stroke-width="3"/><path d="M1010 367l-1 -9" stroke="#f2ed72" stroke-width="3"/><path d="M934 361l-4 -10" stroke="#f2ed72" stroke-width="3"/><path d="M857 307l2 -3" stroke="#cde654" stroke-width="3"/><path d="M1093 321l4 -4" stroke="#429f63" stroke-width="3"/><path d="M1157 371l3 -7" stroke="#cde654" stroke-width="3"/><path d="M201 389l-2 -6" stroke="#82c049" stroke-width="3"/><path d="M133 341l-7 -6" stroke="#f2ed72" stroke-width="3"/><path d="M123 287l0 -5" stroke="#f2ed72" stroke-width="3"/><path d="M1005 334l-7 -4" stroke="#82c049" stroke-width="3"/><path d="M869 324l-1 -11" stroke="#cde654" stroke-width="3"/><path d="M910 365l3 -11" stroke="#f2ed72" stroke-width="3"/><path d="M1058 330l-6 -7" stroke="#cde654" stroke-width="3"/><path d="M31 339l-3 -6" stroke="#82c049" stroke-width="3"/><path d="M1140 342l4 -4" stroke="#429f63" stroke-width="3"/><path d="M144 295l-1 -10" stroke="#cde654" stroke-width="3"/><path d="M396 382l-5 -5" stroke="#f2ed72" stroke-width="3"/><path d="M1141 352l4 -6" stroke="#f2ed72" stroke-width="3"/><path d="M280 356l-4 -7" stroke="#82c049" stroke-width="3"/><path d="M395 323l-6 -4" stroke="#f2ed72" stroke-width="3"/><path d="M523 298l-6 -4" stroke="#82c049" stroke-width="3"/><path d="M380 344l-4 -7" stroke="#f2ed72" stroke-width="3"/><path d="M331 373l-6 -3" stroke="#82c049" stroke-width="3"/><path d="M464 284l-3 -3" stroke="#f2ed72" stroke-width="3"/><path d="M102 321l3 -7" stroke="#cde654" stroke-width="3"/><path d="M978 379l-2 -9" stroke="#cde654" stroke-width="3"/><path d="M548 397l-1 -9" stroke="#82c049" stroke-width="3"/><path d="M117 386l-7 -10" stroke="#429f63" stroke-width="3"/><path d="M492 356l-5 -5" stroke="#f2ed72" stroke-width="3"/><path d="M1007 369l3 -5" stroke="#f2ed72" stroke-width="3"/><path d="M20 380l0 -7" stroke="#f2ed72" stroke-width="3"/><path d="M1083 337l-4 -11" stroke="#cde654" stroke-width="3"/><path d="M491 362l5 -11" stroke="#429f63" stroke-width="3"/><path d="M496 402l0 -6" stroke="#82c049" stroke-width="3"/><path d="M1052 344l1 -5" stroke="#82c049" stroke-width="3"/><path d="M950 300l1 -5" stroke="#f2ed72" stroke-width="3"/><path d="M891 358l5 -6" stroke="#cde654" stroke-width="3"/><path d="M325 327l0 -11" stroke="#82c049" stroke-width="3"/><path d="M23 281l-7 -11" stroke="#429f63" stroke-width="3"/><path d="M154 300l0 -9" stroke="#82c049" stroke-width="3"/><path d="M1061 304l-3 -7" stroke="#429f63" stroke-width="3"/><path d="M227 330l-2 -12" stroke="#82c049" stroke-width="3"/><path d="M945 366l0 -4" stroke="#82c049" stroke-width="3"/><path d="M942 280l1 -3" stroke="#82c049" stroke-width="3"/><path d="M987 381l-1 -11" stroke="#cde654" stroke-width="3"/><path d="M35 280l-7 -12" stroke="#82c049" stroke-width="3"/><path d="M892 354l-4 -8" stroke="#82c049" stroke-width="3"/><path d="M456 306l2 -5" stroke="#82c049" stroke-width="3"/><path d="M199 362l4 -6" stroke="#f2ed72" stroke-width="3"/><path d="M65 323l0 -11" stroke="#f2ed72" stroke-width="3"/><path d="M983 339l1 -7" stroke="#82c049" stroke-width="3"/><path d="M307 299l4 -3" stroke="#cde654" stroke-width="3"/><path d="M1127 334l-4 -11" stroke="#82c049" stroke-width="3"/><path d="M419 349l2 -5" stroke="#cde654" stroke-width="3"/><path d="M466 364l-6 -8" stroke="#82c049" stroke-width="3"/><path d="M151 372l-4 -10" stroke="#f2ed72" stroke-width="3"/><path d="M876 320l-6 -10" stroke="#cde654" stroke-width="3"/><path d="M343 358l1 -9" stroke="#82c049" stroke-width="3"/><path d="M441 311l-2 -7" stroke="#82c049" stroke-width="3"/><path d="M334 287l-2 -11" stroke="#82c049" stroke-width="3"/><path d="M1066 355l-2 -9" stroke="#f2ed72" stroke-width="3"/><path d="M907 393l1 -3" stroke="#82c049" stroke-width="3"/><path d="M927 372l-3 -7" stroke="#cde654" stroke-width="3"/><path d="M859 280l-6 -11" stroke="#429f63" stroke-width="3"/><path d="M478 287l-2 -5" stroke="#429f63" stroke-width="3"/><path d="M15 354l0 -10" stroke="#cde654" stroke-width="3"/><path d="M137 284l-5 -9" stroke="#82c049" stroke-width="3"/><path d="M1148 351l0 -6" stroke="#f2ed72" stroke-width="3"/><path d="M1120 308l1 -3" stroke="#f2ed72" stroke-width="3"/><path d="M55 308l-1 -6" stroke="#429f63" stroke-width="3"/><path d="M24 309l5 -12" stroke="#f2ed72" stroke-width="3"/><path d="M867 379l-7 -4" stroke="#429f63" stroke-width="3"/><path d="M471 313l5 -10" stroke="#82c049" stroke-width="3"/><path d="M1019 298l-4 -5" stroke="#cde654" stroke-width="3"/><path d="M170 324l5 -10" stroke="#f2ed72" stroke-width="3"/><path d="M1109 280l2 -6" stroke="#cde654" stroke-width="3"/><path d="M433 326l5 -12" stroke="#429f63" stroke-width="3"/><path d="M117 381l-5 -8" stroke="#82c049" stroke-width="3"/><path d="M433 319l-6 -6" stroke="#f2ed72" stroke-width="3"/><path d="M132 395l-6 -6" stroke="#82c049" stroke-width="3"/><path d="M376 403l-4 -7" stroke="#429f63" stroke-width="3"/><path d="M1010 380l2 -5" stroke="#82c049" stroke-width="3"/><path d="M238 292l4 -9" stroke="#429f63" stroke-width="3"/><path d="M1177 367l0 -11" stroke="#f2ed72" stroke-width="3"/><path d="M477 367l3 -4" stroke="#429f63" stroke-width="3"/><path d="M1095 358l-5 -5" stroke="#f2ed72" stroke-width="3"/><path d="M30 343l-4 -4" stroke="#f2ed72" stroke-width="3"/><path d="M1104 381l-6 -3" stroke="#f2ed72" stroke-width="3"/><path d="M1084 357l3 -4" stroke="#429f63" stroke-width="3"/><path d="M352 385l-5 -9" stroke="#cde654" stroke-width="3"/><path d="M339 380l4 -8" stroke="#f2ed72" stroke-width="3"/><path d="M997 380l-1 -5" stroke="#429f63" stroke-width="3"/><path d="M268 369l0 -11" stroke="#cde654" stroke-width="3"/><path d="M435 311l0 -10" stroke="#82c049" stroke-width="3"/><path d="M416 331l-3 -10" stroke="#f2ed72" stroke-width="3"/><path d="M953 319l5 -4" stroke="#cde654" stroke-width="3"/><path d="M44 289l-2 -8" stroke="#429f63" stroke-width="3"/><path d="M466 322l4 -6" stroke="#429f63" stroke-width="3"/><path d="M113 288l1 -10" stroke="#f2ed72" stroke-width="3"/><path d="M296 362l-7 -4" stroke="#f2ed72" stroke-width="3"/><path d="M271 306l-4 -12" stroke="#cde654" stroke-width="3"/><path d="M392 336l-5 -11" stroke="#429f63" stroke-width="3"/><path d="M518 388l-7 -8" stroke="#cde654" stroke-width="3"/><path d="M348 357l-6 -3" stroke="#cde654" stroke-width="3"/><path d="M1083 330l3 -11" stroke="#cde654" stroke-width="3"/><path d="M393 368l-5 -10" stroke="#82c049" stroke-width="3"/><path d="M915 308l-6 -11" stroke="#82c049" stroke-width="3"/><path d="M867 343l-5 -7" stroke="#f2ed72" stroke-width="3"/><path d="M1176 338l-5 -10" stroke="#429f63" stroke-width="3"/><path d="M192 380l3 -10" stroke="#429f63" stroke-width="3"/><path d="M158 339l-7 -10" stroke="#cde654" stroke-width="3"/><path d="M333 300l-2 -5" stroke="#cde654" stroke-width="3"/><path d="M1026 303l-5 -5" stroke="#82c049" stroke-width="3"/><path d="M228 324l5 -3" stroke="#cde654" stroke-width="3"/><path d="M1040 317l-1 -12" stroke="#429f63" stroke-width="3"/><path d="M1076 292l-4 -5" stroke="#f2ed72" stroke-width="3"/><path d="M299 390l1 -10" stroke="#cde654" stroke-width="3"/><path d="M445 297l-6 -3" stroke="#82c049" stroke-width="3"/><path d="M402 329l0 -5" stroke="#429f63" stroke-width="3"/><path d="M912 298l0 -4" stroke="#f2ed72" stroke-width="3"/><path d="M109 310l0 -8" stroke="#82c049" stroke-width="3"/><path d="M310 312l3 -5" stroke="#f2ed72" stroke-width="3"/><path d="M950 345l2 -8" stroke="#cde654" stroke-width="3"/><path d="M917 393l5 -9" stroke="#429f63" stroke-width="3"/><g color="#ffdb41"><g transform="translate(494 346) rotate(6) scale(0.72)"><g class="breeze" style="animation-delay:-3.01s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(30 406) rotate(-8) scale(1.14)"><g class="breeze" style="animation-delay:-4.42s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(303 345) rotate(11) scale(0.71)"><g class="breeze" style="animation-delay:-3.58s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(172 383) rotate(-15) scale(0.98)"><g class="breeze" style="animation-delay:-3.82s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(510 292) rotate(24) scale(0.34)"><g class="breeze" style="animation-delay:-2.88s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(1188 406) rotate(-16) scale(1.14)"><g class="breeze" style="animation-delay:-1.20s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(964 319) rotate(-23) scale(0.53)"><g class="breeze" style="animation-delay:-1.66s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(882 394) rotate(-10) scale(1.06)"><g class="breeze" style="animation-delay:-1.97s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(231 327) rotate(-21) scale(0.58)"><g class="breeze" style="animation-delay:-3.66s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(296 386) rotate(1) scale(1.0)"><g class="breeze" style="animation-delay:-3.64s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(1045 385) rotate(23) scale(0.99)"><g class="breeze" style="animation-delay:-1.60s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(461 394) rotate(-5) scale(1.06)"><g class="breeze" style="animation-delay:-3.14s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(1072 398) rotate(23) scale(1.08)"><g class="breeze" style="animation-delay:-1.28s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(235 344) rotate(-7) scale(0.7)"><g class="breeze" style="animation-delay:-3.81s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(532 368) rotate(21) scale(0.87)"><g class="breeze" style="animation-delay:-2.86s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(1089 349) rotate(12) scale(0.74)"><g class="breeze" style="animation-delay:-1.24s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(66 401) rotate(-1) scale(1.11)"><g class="breeze" style="animation-delay:-4.24s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(875 389) rotate(-9) scale(1.02)"><g class="breeze" style="animation-delay:-1.91s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(1000 348) rotate(-18) scale(0.73)"><g class="breeze" style="animation-delay:-1.52s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(1101 390) rotate(6) scale(1.03)"><g class="breeze" style="animation-delay:-1.24s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(895 355) rotate(-14) scale(0.78)"><g class="breeze" style="animation-delay:-1.81s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(411 305) rotate(-15) scale(0.43)"><g class="breeze" style="animation-delay:-3.20s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(1178 381) rotate(24) scale(0.96)"><g class="breeze" style="animation-delay:-1.11s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(956 333) rotate(1) scale(0.63)"><g class="breeze" style="animation-delay:-1.68s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(9 329) rotate(-16) scale(0.6)"><g class="breeze" style="animation-delay:-4.47s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(914 399) rotate(-24) scale(1.09)"><g class="breeze" style="animation-delay:-1.96s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(519 323) rotate(2) scale(0.56)"><g class="breeze" style="animation-delay:-3.02s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(343 354) rotate(0) scale(0.77)"><g class="breeze" style="animation-delay:-3.39s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(461 400) rotate(-13) scale(1.1)"><g class="breeze" style="animation-delay:-3.18s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(1178 305) rotate(10) scale(0.43)"><g class="breeze" style="animation-delay:-1.07s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(256 386) rotate(-24) scale(1.0)"><g class="breeze" style="animation-delay:-3.75s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(1013 375) rotate(17) scale(0.92)"><g class="breeze" style="animation-delay:-1.53s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(395 388) rotate(18) scale(1.01)"><g class="breeze" style="animation-delay:-3.28s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(1182 385) rotate(-19) scale(0.99)"><g class="breeze" style="animation-delay:-1.22s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(303 333) rotate(21) scale(0.63)"><g class="breeze" style="animation-delay:-3.50s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(174 329) rotate(-10) scale(0.6)"><g class="breeze" style="animation-delay:-4.02s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(22 322) rotate(-21) scale(0.55)"><g class="breeze" style="animation-delay:-4.44s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(1086 402) rotate(4) scale(1.11)"><g class="breeze" style="animation-delay:-1.36s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(376 373) rotate(-1) scale(0.91)"><g class="breeze" style="animation-delay:-3.38s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(1097 330) rotate(-19) scale(0.61)"><g class="breeze" style="animation-delay:-1.41s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(413 324) rotate(-3) scale(0.56)"><g class="breeze" style="animation-delay:-3.27s"><use href="#daisy"/></g></g></g><g color="#ffd8e4"><g transform="translate(440 369) rotate(5) scale(0.88)"><g class="breeze" style="animation-delay:-3.08s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(468 384) rotate(-23) scale(0.99)"><g class="breeze" style="animation-delay:-2.96s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(498 329) rotate(7) scale(0.6)"><g class="breeze" style="animation-delay:-3.12s"><use href="#daisy"/></g></g></g><g color="#ff8189"><g transform="translate(450 392) rotate(12) scale(1.04)"><g class="breeze" style="animation-delay:-3.25s"><use href="#daisy"/></g></g></g><g color="#fffdf0"><g transform="translate(506 362) rotate(-12) scale(0.83)"><g class="breeze" style="animation-delay:-2.89s"><use href="#daisy"/></g></g></g><g color="#ffdb41"><g transform="translate(400 399) rotate(8) scale(1.09)"><g class="breeze" style="animation-delay:-3.39s"><use href="#daisy"/></g></g></g><g color="#fe8059"><g transform="translate(894 310) rotate(5) scale(0.46)"><g class="breeze" style="animation-delay:-1.94s"><use href="#daisy"/></g></g></g><path d="M534 136q13-5 22 7 6-14 19-15m-5-16q8-3 14 5 3-9 12-10m22-23q10-2 15 7 5-10 12-9" fill="none" stroke="#40778e" stroke-width="3" stroke-linecap="round"/></svg>
+<div id="pipSpot">
+  <button type="button" id="talkPip" aria-label="Tap Pip for a class attendance pep talk" title="Tap Pip for a pep talk!"><svg viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" class="pip" aria-hidden="true">
+<ellipse fill="#273e3a" opacity=".18" cx="106" cy="193" rx="76" ry="10"/>
+<g class="hop" stroke="#5f4036" stroke-width="4" stroke-linejoin="round">
+<path fill="#f99041" d="M71 170Q38 191 65 194H92V172M117 172Q105 194 119 194H146Q162 190 143 177Z"/>
+<rect x="135" y="95" width="58" height="80" rx="18" fill="#ef6750"/><rect x="172" y="126" width="24" height="38" rx="8" fill="#ffad73"/>
+<path fill="#ffd55e" d="M53 98C-5 159 67 192 106 182C175 183 188 138 148 97Z"/>
+<ellipse cx="89" cy="148" rx="42" ry="30" fill="#fff3bf" stroke="none"/>
+<path fill="#56b1ae" d="M46 107Q79 133 153 99L150 118Q91 147 46 122Z"/>
+<path fill="#ffd960" d="M32 79C35 8 144 11 155 70C179 144 9 143 32 79Z"/>
+<path fill="#74be67" d="M93 37Q63 38 63 12Q89 11 93 37Q100 5 128 11Q128 39 93 37Z"/>
+<path fill="#ffa049" d="M89 84Q99 83 107 91Q83 105 66 91Q72 83 89 84Z"/>
+<g stroke="none" fill="#493131" class="blink"><ellipse cx="59" cy="77" rx="6" ry="9"/><ellipse cx="118" cy="77" rx="6" ry="9"/><path stroke="#fff" stroke-linecap="round" d="M61 74h.3M120 74h.3"/></g>
+<path d="M42 91h12m69 0h12" stroke="#fa9276" stroke-width="10" stroke-linecap="round"/>
+<path stroke="#a24332" stroke-width="10" d="M150 108Q127 113 132 172" fill="none"/>
+<path fill="#ffcf48" d="M145 126C174 155 119 169 116 142Q119 123 145 126Z"/>
+<g class="wave"><path d="M52 145C28 169-6 101 21 103Q37 105 48 128" fill="#ffda55" stroke-linecap="round"/></g></g></svg></button>
+  <div id="pipChat" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div class="weather">
+    <h1 tabindex="-1" id="homeTitle">Overall attendance</h1>
+    <div id="overallRate">—</div>
+    <div class="track" aria-hidden="true"><div id="overallBar"></div></div>
+    <div id="summary"></div></div>
+  </section>
+  <div class="row"><h2>My subjects</h2><a class="primary" id="add" href="#new">+ Add subject</a></div>
+  <div id="notice" role="status"></div>
+  <section id="empty"><h2>Meet Pip, your study buddy!</h2><p>Pip’s packed a lunch and found a seat. Add your first subject to start tracking attendance.</p><a href="#new">Add my first subject →</a></section>
+  <div id="cards"></div>
+</div>
+
+<div id="subjectPage" hidden>
+<a id="back" href="#home">← All subjects</a>
+<h1 id="title" tabindex="-1"></h1>
+<div class="grid">
+<section>
+<div class="row"><h2>Your classes</h2><button id="sample">Load example</button></div>
+<label for="subject">Subject name</label>
+<input id="subject" type="text" maxlength="80" placeholder="e.g. Mathematics">
+<label for="attended">Classes attended so far</label>
+<input id="attended" type="number" min="0" max="100000" placeholder="e.g. 32" required>
+<label for="held">Classes held through today</label>
+<input id="held" type="number" min="1" max="100000" placeholder="e.g. 40" aria-describedby="heldHint" required>
+<small id="heldHint">Count classes you attended and missed. Leave out future classes.</small>
+<label for="goal">Minimum attendance (%)</label>
+<input id="goal" type="number" min="1" max="100" value="75" required>
+<div class="row saveActions">
+  <button id="save">Save subject</button>
+  <button id="cancel" hidden>Cancel</button>
+  <button id="remove" hidden>Delete</button>
+</div>
+<div id="saveMessage" role="status"></div>
+</section>
+<section id="result" aria-live="polite">
+<strong id="scope">Current attendance</strong>
+<div class="row"><div id="rate"></div><div id="target"></div></div>
+<div class="track" aria-hidden="true"><div id="bar"></div><div id="mark"></div></div>
+<h2 id="answer"></h2><p id="detail"></p><div class="tip"><svg viewBox="0 0 210 210" xmlns="http://www.w3.org/2000/svg" class="pip" aria-hidden="true">
+<ellipse fill="#273e3a" opacity=".18" cx="106" cy="193" rx="76" ry="10"/>
+<g class="hop" stroke="#5f4036" stroke-width="4" stroke-linejoin="round">
+<path fill="#f99041" d="M71 170Q38 191 65 194H92V172M117 172Q105 194 119 194H146Q162 190 143 177Z"/>
+<rect x="135" y="95" width="58" height="80" rx="18" fill="#ef6750"/><rect x="172" y="126" width="24" height="38" rx="8" fill="#ffad73"/>
+<path fill="#ffd55e" d="M53 98C-5 159 67 192 106 182C175 183 188 138 148 97Z"/>
+<ellipse cx="89" cy="148" rx="42" ry="30" fill="#fff3bf" stroke="none"/>
+<path fill="#56b1ae" d="M46 107Q79 133 153 99L150 118Q91 147 46 122Z"/>
+<path fill="#ffd960" d="M32 79C35 8 144 11 155 70C179 144 9 143 32 79Z"/>
+<path fill="#74be67" d="M93 37Q63 38 63 12Q89 11 93 37Q100 5 128 11Q128 39 93 37Z"/>
+<path fill="#ffa049" d="M89 84Q99 83 107 91Q83 105 66 91Q72 83 89 84Z"/>
+<g stroke="none" fill="#493131" class="blink"><ellipse cx="59" cy="77" rx="6" ry="9"/><ellipse cx="118" cy="77" rx="6" ry="9"/><path stroke="#fff" stroke-linecap="round" d="M61 74h.3M120 74h.3"/></g>
+<path d="M42 91h12m69 0h12" stroke="#fa9276" stroke-width="10" stroke-linecap="round"/>
+<path stroke="#a24332" stroke-width="10" d="M150 108Q127 113 132 172" fill="none"/>
+<path fill="#ffcf48" d="M145 126C174 155 119 169 116 142Q119 123 145 126Z"/>
+<g class="wave"><path d="M52 145C28 169-6 101 21 103Q37 105 48 128" fill="#ffda55" stroke-linecap="round"/></g></g></svg><div id="quip"></div></div>
+
+</section>
+</div>
+<div id="forecast" hidden>
+<section>
+  <h2>1. What if I miss classes?</h2>
+  <small>Try a number below. This preview won’t change your saved attendance.</small>
+  <div class="row">
+    <div>
+      <label for="missed">Next classes missed in a row</label>
+      <div class="stepper">
+        <button id="minus" aria-label="Miss one fewer class">−</button>
+        <input id="missed" type="number" min="0" max="100000" value="1" required>
+        <button id="plus" aria-label="Miss one more class">+</button>
+      </div>
+    </div>
+    <div id="missResult" aria-live="polite">
+      <strong id="missRate"></strong>
+      <small id="missDetail"></small>
+    </div>
+  </div>
+</section>
+<section id="attendanceForecast">
+<h2>2. What if I attend after that?</h2>
+<div class="row">
+  <label id="thenLabel" for="thenCount">Classes attended after the break</label>
+  <input id="thenCount" type="number" min="0" max="100000" value="3" required>
+</div>
+<input type="range" min="0" max="10" value="3" id="extra" aria-labelledby="thenLabel">
+<div aria-live="polite">
+  <p id="prediction"></p>
+  <small id="planDetail"></small>
+  <div id="planMessage"></div>
+</div>
+</section>
+</div>
+</div>
+<footer>Each class counts equally. Targets use exact numbers, even when the display rounds. Check your course rules. Saved subjects stay in this browser. Unsaved changes reset on reload.</footer>
+</main><div id="toast" hidden role="status">🌼 Subject saved!</div>
+<script>
+// JavaScript updates the result whenever a number changes.
+const get = id => document.getElementById(id);
+const percent = (a, t) => (100 * a / t).toFixed(2) + "%";
+const classes = n => n === 1 ? "1 class" : n + " classes";
+
+
+// Keep the same key so previous subjects are available at the same site address.
+const storageKey = "classmeter.subjects.v1";
+let subjects = [];
+let current = null;
+let blocked = false;
+const message = get("saveMessage");
+
+function loadSubjects() {
+  try {
+    const records = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    if (!Array.isArray(records) || !records.every(item =>
+      Number.isSafeInteger(item.id) && typeof item.name === "string" &&
+      [item.attended,item.held,item.goal].every(Number.isInteger) &&
+      item.held > 0 && item.attended >= 0 && item.attended <= item.held &&
+      item.goal > 0 && item.goal <= 100)) throw new Error("Invalid data");
+    subjects = records;
+    blocked = false;
+  } catch {
+    blocked = true;
+    get("notice").textContent = "Could not read saved subjects. Check browser storage before saving.";
+  }
+}
+
+function saveList(next) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    subjects = next;
+    return true;
+  } catch {
+    message.textContent = "Could not save. Check this browser’s site storage settings.";
+    return false;
+  }
+}
+
+// Each card is a link. Only percentages and target information appear on this page.
+function dashboard() {
+  let attended = 0, held = 0;
+  get("cards").replaceChildren();
+  for (const item of subjects) {
+    attended += item.attended;
+    held += item.held;
+    const card = document.createElement("a");
+    card.href = "#subject/" + item.id;
+    card.className = "card";
+    card.innerHTML = '<div class="row"><strong></strong><span class="arrow" aria-hidden="true">↗</span></div>' +
+      '<div class="score"></div><div class="track"><div class="progress"></div></div><div class="row"><small></small><span class="badge"></span></div>';
+    card.querySelector("strong").textContent = item.name;
+    card.querySelector(".score").textContent = percent(item.attended,item.held);
+    card.querySelector("small").textContent = item.goal + "% target";
+    card.querySelector(".progress").style.width = (100*item.attended/item.held) + "%";
+    const onTarget = 100 * item.attended >= item.goal * item.held;
+    const badge = card.querySelector(".badge");
+    badge.textContent = onTarget ? "On target" : "Below target";
+    if (!onTarget) badge.classList.add("low");
+    get("cards").append(card);
+  }
+  get("empty").hidden = subjects.length > 0 || blocked;
+  get("overallRate").textContent = held ? percent(attended,held) : "—";
+  get("overallBar").style.width = held ? 100 * attended / held + "%" : "0%";
+  get("summary").textContent = held
+    ? "Across " + subjects.length + (subjects.length === 1 ? " saved subject" : " saved subjects")
+    : "Ready for your first class?";
+}
+
+function fill(record) {
+  get("subject").value = record.name;
+  for (const id of ["attended","held","goal"]) get(id).value = record[id];
+  get("missed").value = 1;
+  get("extra").max = 10;
+  get("extra").value = get("thenCount").value = 3;
+  message.textContent = "";
+  update();
+}
+
+// The part of the address after # chooses the page. Browser Back works too.
+function route() {
+  clearTalk();
+  loadSubjects();
+  current = subjects.find(item => location.hash === "#subject/" + item.id);
+  const isHome = !current && location.hash !== "#new";
+  get("dashboard").hidden = !isHome;
+  get("subjectPage").hidden = isHome;
+  if (isHome) {
+    dashboard();
+    document.title = "ClassMeter | My subjects";
+    get("homeTitle").focus();
+  } else {
+    get("notice").textContent = "";
+    get("title").textContent = current ? current.name : "Add a subject";
+    document.title = get("title").textContent + " | ClassMeter";
+    get("sample").hidden = !!current;
+    get("cancel").hidden = get("remove").hidden = !current;
+    get("save").textContent = current ? "Save changes" : "Save subject";
+    get("save").disabled = get("remove").disabled = blocked;
+    fill(current || {name:"", attended:"", held:"", goal:75});
+    if (blocked) message.textContent = "Storage unavailable. Saving is disabled to protect your data.";
+    get("title").focus();
+  }
+  window.scrollTo(0,0);
+}
+
+// Use exact counts so rounding on the screen never changes the advice.
+function quip(a,t,g) {
+  if (100*a < g*t) {
+    if (g === 100) return "🐥 The perfect streak flew south. Every class still counts!";
+    if (100*a < 50*t) return "🐥 Pip’s been saving you a seat. It’s starting to grow daisies.";
+    if (100*(a+1) >= g*(t+1)) return "👟 One class from a comeback. Get those shoes on!";
+    if (100*a >= (g-3)*t) return "🤏 So close! Tell your snooze button you need some space.";
+    return "🚌 Pip says the next bus goes straight to your comeback.";
+  }
+  if (100*a < g*(t+1)) {
+    if (a === t) return "💯 Perfect streak! One skip and the crown slips. 👑";
+    return "🚨 Skip request denied. Your blanket can appeal after class.";
+  }
+  if (a === t) return "🌻 Perfect attendance! Pip wants your autograph on his lunchbox.";
+  if (100*a >= 90*t) return "🥐 You’re on a roll. Pip thought that meant breakfast.";
+  if (100*a >= 80*t) return "😎 Looking good! Even your alarm clock is feeling appreciated.";
+  return "🍀 Still on target. Spend those skips like it’s the end of the month.";
+}
+
+function update() {
+  get("quip").textContent = "";
+  if (!current && !get("attended").value && !get("held").value) {
+    get("rate").textContent = "—";
+    get("bar").style.width = "0%";
+    get("target").textContent = "";
+    get("target").hidden = get("mark").hidden = get("forecast").hidden = true;
+    get("answer").textContent = "Can I miss the next class?";
+    get("detail").textContent = "Enter your attendance so far to find out.";
+    return false;
+  }
+  get("target").hidden = false;
+  const a = get("attended").valueAsNumber;
+  const t = get("held").valueAsNumber;
+  const g = get("goal").valueAsNumber;
+  let error = "";
+  if (![a,t,g].every(Number.isInteger)) error = "Fill in all three fields using whole numbers.";
+  else if (t < 1 || t > 100000) error = "Enter between 1 and 100,000 classes held.";
+  else if (a < 0 || a > t) error = "Classes attended must be between 0 and the total held.";
+  else if (g < 1 || g > 100) error = "Enter a target from 1 to 100.";
+
+  get("forecast").hidden = Boolean(error);
+  get("mark").hidden = Boolean(error);
+  if (error) {
+    get("rate").textContent = "—";
+    get("target").textContent = "Check inputs";
+    get("bar").style.width = "0%";
+    get("answer").textContent = error;
+    get("detail").textContent = "";
+    return;
+  }
+
+  get("rate").textContent = percent(a,t);
+  get("target").textContent = g + "% target";
+  get("mark").style.left = g + "%";
+  get("bar").style.width = (100 * a / t) + "%";
+
+  // Missing a class increases only the total. Round down to stay at the target or above.
+  const canMiss = Math.floor((100 * a - g * t) / g);
+  if (canMiss > 0) {
+    get("answer").textContent = "Yes. You can miss up to " + classes(canMiss) + " in a row.";
+  } else if (canMiss === 0) {
+    get("answer").textContent = "Attend the next class to stay on target.";
+  } else if (g === 100) {
+    get("answer").textContent = "100% is out of reach after an absence.";
+  } else {
+    // Attending increases both counts. Round up to the first class that meets the goal.
+    const needed = Math.ceil((g * t - 100 * a) / (100 - g));
+    get("answer").textContent = "Attend " + classes(needed) + " in a row to reach " + g + "%.";
+  }
+  get("detail").textContent = "If you miss the next class, you’ll be at " + percent(a,t+1) + ".";
+
+  get("quip").textContent = quip(a,t,g);
+  const n = get("thenCount").valueAsNumber;
+  get("prediction").textContent = "—";
+  get("planDetail").textContent = "Choose a valid number of missed classes above.";
+  get("planMessage").textContent = "";
+  get("thenLabel").textContent = "Classes attended after the break";
+
+  // A missed class increases the total held, leaving attended unchanged.
+  const missed = get("missed").valueAsNumber;
+  if (Number.isInteger(missed) && missed >= 0 && missed <= 100000) {
+    const total = t + missed;
+    const projected = percent(a,total);
+    get("thenLabel").textContent = missed ? "Classes attended after missing " + classes(missed) : "Classes attended in a row";
+
+    // Start at the end of step 1. Attending increases both counts.
+    if (Number.isInteger(n) && n >= 0 && n <= 100000) {
+      const finalAttended = a + n;
+      const finalHeld = total + n;
+      const met = 100 * finalAttended >= g * finalHeld;
+      get("prediction").textContent = projected + " → " + percent(finalAttended,finalHeld);
+      get("planDetail").textContent = finalAttended + " of " + finalHeld + " attended · " +
+        (met ? "On target" : "Below target") + " · Target " + g + "%";
+      let reaction = quip(finalAttended,finalHeld,g);
+      if (met && 100*a < g*total) {
+        reaction = "🎉 Back on target! Pip’s doing a tiny victory waddle.";
+      } else if (!met && g < 100) {
+        const needed = Math.ceil((g*finalHeld - 100*finalAttended)/(100-g));
+        reaction += " Attend " + classes(needed) + " more in a row to reach " + g + "%.";
+      }
+      get("planMessage").textContent = reaction;
+    } else {
+      get("planDetail").textContent = "Enter a whole number from 0 to 100,000.";
+    }
+    get("missRate").textContent = percent(a,t) + " → " + projected;
+    get("missDetail").textContent = a + " of " + total + " attended · " +
+      (100 * a >= g * total ? "On target" : "Below target");
+  } else {
+    get("missRate").textContent = "—";
+    get("missDetail").textContent = "Enter a whole number from 0 to 100,000.";
+  }
+  return true;
+}
+
+function stepMissed(change) {
+  const input = get("missed");
+  input.value = Math.min(100000, Math.max(0, Math.trunc(input.valueAsNumber || 0) + change));
+  update();
+}
+get("minus").onclick = () => stepMissed(-1);
+get("plus").onclick = () => stepMissed(1);
+get("subjectPage").addEventListener("input", event => {
+  if (event.target.id === "extra") get("thenCount").value = get("extra").value;
+  if (event.target.id === "thenCount") {
+    const n = get("thenCount").valueAsNumber;
+    if (Number.isInteger(n) && n >= 0 && n <= 100000) {
+      get("extra").max = Math.max(10,n);
+      get("extra").value = n;
+    }
+  }
+  if (!blocked && !["missed","extra","thenCount"].includes(event.target.id)) message.textContent = "";
+  update();
+});
+get("sample").onclick = () => fill({name:get("subject").value, attended:32, held:40, goal:75});
+get("cancel").onclick = () => fill(current);
+
+let toastTimer;
+get("save").onclick = () => {
+  const name = get("subject").value.trim();
+  if (!name) {
+    message.textContent = "Enter a subject name.";
+    get("subject").focus();
+    return;
+  }
+  if (!update()) {
+    message.textContent = "Enter valid attendance numbers and a target.";
+    return;
+  }
+  if (subjects.some(item => item !== current && item.name.toLowerCase() === name.toLowerCase())) {
+    message.textContent = "That name is already saved. Choose another name.";
+    return;
+  }
+  let id = current ? current.id : Date.now();
+  while (!current && subjects.some(item => item.id === id)) id++;
+  const record = {id, name, attended:get("attended").valueAsNumber,
+    held:get("held").valueAsNumber, goal:get("goal").valueAsNumber};
+  const next = current ? subjects.map(item => item === current ? record : item) : [...subjects, record];
+  if (!saveList(next)) return;
+  if (!current) location.replace("#subject/" + id);
+  else {
+    current = record;
+    get("title").textContent = name;
+    document.title = name + " | ClassMeter";
+  }
+  message.textContent = "Saved.";
+  const toast = get("toast");
+  toast.hidden = false;
+  toast.className = "pop";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.hidden = true, 1700);
+};
+
+get("remove").onclick = () => {
+  if (!confirm("Delete " + current.name + "?")) return;
+  if (!saveList(subjects.filter(item => item !== current))) return;
+  get("notice").textContent = current.name + " deleted.";
+  location.replace("#home");
+};
+
+// Pip keeps a shuffled stack of pep talks, separate from saved attendance.
+// Pip rotates through saved subjects. With no saved subjects, use "class".
+const pepTalks = [
+  "Come onnn, let's go to {class} together! 🐥",
+  "I saved you a seat in {class}. It's next to me! 🌷",
+  "If you go to {class}, I'll do a little happy dance!",
+  "Pretty please go to {class}? With cherries on top? 🍒",
+  "I woke up early for {class}. You can do it too!",
+  "Your little attendance buddy believes in you! 🌱",
+  "Let's go to {class} and get a little treat afterwards!",
+  "I packed us sandwiches for after {class}! 🥪",
+  "One tiny step out of bed, one giant step for attendance.",
+  "Can we please be academically responsible today? 🥺",
+
+  "Don't leave me alone in {class}. I'm literally so small.",
+  "I have no idea what's happening in {class} either. Let's go!",
+  "I ironed my tiny uniform for this. We're going.",
+  "You can be sleepy in {class}. That's allowed! 💤",
+  "I asked your bed. It'll still be here after {class}.",
+  "Your attendance called. It wants a little attention.",
+  "I'm just a baby duck. Why am I managing your attendance? 😭",
+  "I'll carry your emotional baggage to {class}. 🎒",
+  "Get up bestie, we have a future to secure!",
+  "The urge to skip is temporary. I remember everything. 👀",
+
+  "Imagine how proud we'll be after {class}! 🌼",
+  "You don't have to have a perfect day. Just show up.",
+  "Some days, making it to {class} is enough. 💛",
+  "A little effort today makes tomorrow a little lighter.",
+  "Even slow waddles get us to {class} eventually.",
+  "It's okay to feel tired. Let's take it one class at a time.",
+  "Showing up counts, even on your quiet days. 🌱",
+  "I'm proud of you for trying, you know?",
+  "Let's make future you breathe a little easier.",
+  "Tiny duck, big dreams, excellent attendance. 🐣",
+
+  "I'll give you one imaginary cupcake if you attend {class}. 🧁",
+  "Attendance first, sweet little nap second.",
+  "Let's romanticise going to {class} today! 🌸",
+  "Put on your cutest outfit. We're going to {class}!",
+  "What if something really funny happens in {class} today?",
+  "Your favourite pen is getting lonely. Take it to {class}!",
+  "Let's go collect another little 'present'! 🎀",
+  "The sun came out to walk you to {class}. ☀️",
+  "I made a little playlist for our walk to {class}! 🎧",
+  "Maybe today is a good day to surprise your professor.",
+
+  "You wouldn't disappoint a duck with a backpack, would you? 🥺",
+  "I'm holding your hand. Academically. 🤝",
+  "If you skip {class}, who am I supposed to gossip with?",
+  "I've already told my mum you're going to {class}.",
+  "Please attend {class}. I have a reputation to maintain.",
+  "I believe in you more than you believe in your alarm.",
+  "I brought my tiny water bottle. We're committed now. 💧",
+  "No thoughts. Just waddling to {class}.",
+  "I'll be right here cheering when you get back! 🌻",
+  "Go make your little duck proud today. 💛"
+];
+let nextSubject = 0;
+function classNameForPip() {
+  if (!subjects.length) return "class";
+  const subject = subjects[nextSubject % subjects.length];
+  nextSubject = (nextSubject + 1) % subjects.length;
+  const letters = Array.from(subject.name);
+  return letters.length > 20 ? letters.slice(0,19).join("") + "…" : subject.name;
+}
+let remaining = [];
+let lastTalk = "";
+let bubbleTimer;
+let tapAudio;
+
+// A short rising drop sound. The browser creates it only after a tap.
+function playTap() {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  try {
+    if (!tapAudio || tapAudio.state === "closed") tapAudio = new AudioEngine();
+    if (tapAudio.state !== "running") tapAudio.resume().catch(() => {});
+    const start = tapAudio.currentTime;
+    const note = tapAudio.createOscillator();
+    const volume = tapAudio.createGain();
+    note.type = "sine";
+    note.frequency.setValueAtTime(520, start);
+    note.frequency.exponentialRampToValueAtTime(940, start + 0.055);
+    note.frequency.exponentialRampToValueAtTime(815, start + 0.115);
+    volume.gain.setValueAtTime(0, start);
+    volume.gain.linearRampToValueAtTime(0.105, start + 0.008);
+    volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+    note.connect(volume);
+    volume.connect(tapAudio.destination);
+    note.start(start);
+    note.stop(start + 0.17);
+  } catch {
+    // Keep the chat available even when the browser blocks audio.
+  }
+}
+
+function clearTalk() {
+  clearTimeout(bubbleTimer);
+  get("pipChat").replaceChildren();
+}
+
+get("talkPip").onclick = () => {
+  playTap();
+  clearTalk();
+  if (!remaining.length) remaining = [...pepTalks];
+  let index = Math.floor(Math.random() * remaining.length);
+  if (remaining[index] === lastTalk) index = (index + 1) % remaining.length;
+  lastTalk = remaining.splice(index, 1)[0];
+  const bubble = document.createElement("span");
+  bubble.textContent = lastTalk.replace("{class}", () => classNameForPip());
+  get("pipChat").append(bubble);
+  bubbleTimer = setTimeout(clearTalk, 5000);
+};
+
+// Start with the device's motion preference. The button overrides it for this visit.
+let moving = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setMotion() {
+  document.body.className = moving ? "moving" : "paused";
+  get("motion").textContent = moving ? "Pause motion" : "Play motion";
+}
+get("motion").onclick = () => {
+  moving = !moving;
+  setMotion();
+};
+setMotion();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
