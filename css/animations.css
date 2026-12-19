@@ -1,0 +1,46 @@
+/* Page transitions and motion preferences.
+   Each SVG keeps its own internal movement so it also works offline. */
+#pipChat span {
+  animation: popIn .32s ease-out;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(.52) rotate(-5deg);
+  }
+  72% {
+    transform: scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+#subjectPage {
+  animation: arrive .4s ease-out;
+}
+
+#toast.pop {
+  animation: arrive .3s ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.paused * {
+  animation: none!important;
+  transition: none!important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  body:not(.moving) * {
+    animation: none!important;
+    transition: none!important;
+  }
+}

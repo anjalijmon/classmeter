@@ -1,0 +1,702 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="valley" viewBox="0 0 1200 400" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+  <!-- The page selects #still when motion is paused. -->
+  <g id="still"/>
+  <style>
+    .breeze {
+      transform-box: view-box;
+      transform-origin: 0px 22px;
+      animation: wind 4.7s ease-in-out infinite;
+    }
+
+    @keyframes wind {
+      0%,100% {
+        transform: rotate(-7deg);
+      }
+      36% {
+        transform: rotate(13deg);
+      }
+      58% {
+        transform: rotate(4deg);
+      }
+      76% {
+        transform: rotate(9deg);
+      }
+    }
+
+    .rotor {
+      transform-origin: 0 0;
+      animation: spin 20s linear infinite;
+    }
+
+    .drift {
+      animation: clouds 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes clouds {
+      from {
+        transform: translateX(-24px);
+      }
+      to {
+        transform: translateX(55px);
+      }
+    }
+
+    #still:target ~ * , #still:target ~ * * {
+      animation: none!important;
+    }
+  </style>
+  <defs>
+    <linearGradient id="skyDay" x2="0" y2="1">
+      <stop stop-color="#64c9f3"/>
+      <stop offset=".57" stop-color="#c1edff"/>
+      <stop offset=".75" stop-color="#fff5cc"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0.13" y2="1">
+      <stop stop-color="#c6dc56"/>
+      <stop offset="1" stop-color="#44a973"/>
+    </linearGradient>
+    <g id="puff">
+      <path d="M0 0Q-10-20 21-21Q28-49 58-39C66-99 162-105 168-51Q210-72 223-30Q258-32 263-9Q295-9 310 0Z" fill="#fffef0"/>
+      <path d="M5 0Q46-14 65-9Q90-33 128-18Q158-58 194-24Q217-23 226-10L300 0Z" fill="#def4f7"/>
+    </g>
+    <g id="tree">
+      <path fill="#2b8567" d="M0 0Q-38 0-21-55Q-19-84-3-95Q12-100 20-50Q39-3 0 0"/>
+      <path fill="#67b857" d="M-6-5Q-39-17-15-73Q1-116 10-75L-1-48L7-52L-8-23Z"/>
+      <path d="M0 9L-2-43" stroke="#426953" stroke-width="4"/>
+    </g>
+    <g id="daisy">
+      <path d="M0 22Q-3 8 0 0" stroke="#448447" stroke-width="2" fill="none"/>
+      <path d="M0 18Q4 7 13 9Q9 16 0 18" fill="#68ab41"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(0)"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(60)"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(120)"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(180)"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(240)"/>
+      <ellipse cy="-5" rx="3.5" ry="5" fill="currentColor" transform="rotate(300)"/>
+      <circle r="4" fill="#ffb32c"/>
+    </g>
+    <g id="villa">
+      <path d="M0 0v-28l16-15 16 15V0" fill="#fff0be"/>
+      <path d="M32 0v-28h46V0" fill="#e9a778"/>
+      <path d="M-6-25L13-48H63L83-25H32L15-41L2-25Z" fill="#d85942"/>
+      <path d="M10 0v-17h10V0M40-10v-9h8v9m11 0v-9h8v9" fill="#416476"/>
+    </g>
+  </defs>
+  <path fill="url(#skyDay)" d="M0 0h1200v400H0z"/>
+  <circle cx="750" cy="86" r="69" fill="#fff6aa" opacity=".26"/>
+  <circle cx="750" cy="86" r="52" fill="#fff49b"/>
+  <g class="drift">
+    <use href="#puff" transform="translate(-100 109) rotate(0) scale(1.25)"/>
+    <use href="#puff" transform="translate(418 90) rotate(0) scale(0.55)"/>
+    <use href="#puff" transform="translate(575 142) rotate(0) scale(0.8)"/>
+    <use href="#puff" transform="translate(900 98) rotate(0) scale(1.25)"/>
+    <use href="#puff" transform="translate(240 160) rotate(0) scale(0.85)"/>
+  </g>
+  <path d="M0 201L180 167L320 185L449 161L515 183L615 161L689 193L790 149Q825 123 867 148L950 171L1110 129L1200 162V300H0" fill="#85b9cd"/>
+  <path fill="#559fa6" d="M0 217Q320 69 590 216Q690 178 760 198Q843 146 920 182Q1111 111 1200 182V280H0"/>
+  <path d="M0 230Q286 143 557 225T998 201Q1060 176 1200 179V310H0" fill="#65b783"/>
+  <path d="M0 242Q359 205 568 243Q778 211 1012 238L1200 218V400H0" fill="#b1d658"/>
+  <path d="M0 252Q530 236 816 263Q584 269 643 297L890 375H0Z" fill="#68c7db"/>
+  <path d="M360 274h225m-186 11h167m20-20h103m-571 12h95" stroke="#ecffdd" stroke-width="4" stroke-linecap="round"/>
+  <use href="#villa" transform="translate(746 242) rotate(0) scale(0.24)"/>
+  <use href="#villa" transform="translate(560 238) rotate(0) scale(0.18)"/>
+  <use href="#villa" transform="translate(447 239) rotate(0) scale(0.33)"/>
+  <use href="#villa" transform="translate(584 239) rotate(0) scale(0.27)"/>
+  <use href="#villa" transform="translate(620 237) rotate(0) scale(0.23)"/>
+  <use href="#villa" transform="translate(536 242) rotate(0) scale(0.18)"/>
+  <use href="#villa" transform="translate(787 245) rotate(0) scale(0.34)"/>
+  <use href="#villa" transform="translate(748 236) rotate(0) scale(0.29)"/>
+  <use href="#villa" transform="translate(810 241) rotate(0) scale(0.17)"/>
+  <use href="#villa" transform="translate(750 242) rotate(0) scale(0.27)"/>
+  <use href="#villa" transform="translate(420 245) rotate(0) scale(0.31)"/>
+  <use href="#villa" transform="translate(543 237) rotate(0) scale(0.26)"/>
+  <use href="#villa" transform="translate(726 245) rotate(0) scale(0.23)"/>
+  <use href="#villa" transform="translate(774 243) rotate(0) scale(0.2)"/>
+  <use href="#villa" transform="translate(464 241) rotate(0) scale(0.25)"/>
+  <use href="#tree" transform="translate(739 243) rotate(0) scale(0.59)"/>
+  <use href="#tree" transform="translate(768 243) rotate(0) scale(0.71)"/>
+  <use href="#tree" transform="translate(733 246) rotate(0) scale(0.86)"/>
+  <use href="#tree" transform="translate(1016 248) rotate(0) scale(0.85)"/>
+  <use href="#tree" transform="translate(849 246) rotate(0) scale(0.4)"/>
+  <use href="#tree" transform="translate(1045 246) rotate(0) scale(0.86)"/>
+  <use href="#tree" transform="translate(862 243) rotate(0) scale(0.43)"/>
+  <use href="#tree" transform="translate(855 246) rotate(0) scale(0.51)"/>
+  <use href="#tree" transform="translate(1100 251) rotate(0) scale(0.37)"/>
+  <use href="#tree" transform="translate(807 245) rotate(0) scale(0.59)"/>
+  <use href="#tree" transform="translate(848 250) rotate(0) scale(0.31)"/>
+  <use href="#tree" transform="translate(1055 249) rotate(0) scale(0.64)"/>
+  <use href="#tree" transform="translate(760 246) rotate(0) scale(0.81)"/>
+  <use href="#tree" transform="translate(778 241) rotate(0) scale(0.65)"/>
+  <g transform="translate(943 146)">
+    <path fill="#fff2ca" d="M-42 106L-25 0H25L42 106Z"/>
+    <path fill="#f1b88d" d="M11 0H25L42 106H13Z"/>
+    <path fill="#b7473a" d="M-35 0Q-24-34 0-38Q28-31 35 0Z"/>
+    <path fill="#ed7150" d="M-35 0Q-24-34 0-38Q15-23 15 0Z"/>
+    <path fill="#93513a" d="M-12 106V82A12 12 0 0 1 12 82V106"/>
+    <path d="M-11 45V30H5V45Z" fill="#49697a"/>
+    <g class="rotor">
+      <g transform="rotate(23)">
+        <path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/>
+        <path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/>
+        <path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/>
+      </g>
+      <g transform="rotate(113)">
+        <path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/>
+        <path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/>
+        <path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/>
+      </g>
+      <g transform="rotate(203)">
+        <path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/>
+        <path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/>
+        <path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/>
+      </g>
+      <g transform="rotate(293)">
+        <path d="M0 0V-90" stroke="#8a4f39" stroke-width="5"/>
+        <path d="M3-26V-90H20L10-26Z" fill="#fff8db" stroke="#b47148" stroke-width="2"/>
+        <path d="M4-72H17M4-52H14" stroke="#d2a372" stroke-width="2"/>
+      </g>
+      <circle r="10" fill="#974734"/>
+      <circle r="5" fill="#ffd368"/>
+    </g>
+  </g>
+  <path d="M0 276Q315 245 603 310Q980 191 1200 244V400H0" fill="url(#grass)"/>
+  <path d="M958 240Q754 261 837 280T690 400H545Q863 298 783 282T958 240" fill="#fbe49e"/>
+  <path d="M0 271Q266 235 593 353L560 400H0M1200 265Q917 266 707 400H1200Z" fill="url(#grass)"/>
+  <path d="M866 332l4 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M370 394l-2 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M464 328l-4 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M128 324l-7 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M160 317l-4 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M977 293l-4 -12" stroke="#429f63" stroke-width="3"/>
+  <path d="M1005 300l-3 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M437 386l-1 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M1043 384l5 -5" stroke="#429f63" stroke-width="3"/>
+  <path d="M1164 368l-7 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M961 357l2 -12" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M499 335l-2 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M258 293l-1 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M418 301l5 -11" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M383 400l0 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M103 308l-3 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M193 351l2 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M1029 306l-1 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M17 324l-4 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M501 356l-6 -12" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M266 286l2 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M917 293l3 -5" stroke="#429f63" stroke-width="3"/>
+  <path d="M1174 388l0 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M129 343l-2 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M998 304l2 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M456 373l-2 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M337 377l-1 -10" stroke="#429f63" stroke-width="3"/>
+  <path d="M860 313l-7 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1078 339l1 -3" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M914 388l-4 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M226 299l5 -6" stroke="#429f63" stroke-width="3"/>
+  <path d="M1129 381l4 -12" stroke="#cde654" stroke-width="3"/>
+  <path d="M529 315l1 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M114 376l0 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M500 402l5 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M307 294l4 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M50 384l1 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M5 334l3 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M195 295l-5 -12" stroke="#82c049" stroke-width="3"/>
+  <path d="M361 282l1 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M92 327l4 -12" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1008 362l-5 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M409 355l-2 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M943 348l-5 -4" stroke="#cde654" stroke-width="3"/>
+  <path d="M890 330l3 -12" stroke="#cde654" stroke-width="3"/>
+  <path d="M892 390l-5 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M286 396l3 -9" stroke="#82c049" stroke-width="3"/>
+  <path d="M290 394l-3 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M366 314l-2 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M145 343l-5 -9" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1064 351l-7 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M520 344l4 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M990 393l-6 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M1101 330l2 -9" stroke="#429f63" stroke-width="3"/>
+  <path d="M500 280l4 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M916 282l-1 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M117 308l4 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M1127 285l1 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M384 359l-5 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M395 281l5 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M1004 304l-6 -12" stroke="#cde654" stroke-width="3"/>
+  <path d="M327 306l4 -10" stroke="#429f63" stroke-width="3"/>
+  <path d="M480 319l0 -12" stroke="#cde654" stroke-width="3"/>
+  <path d="M101 342l-1 -10" stroke="#82c049" stroke-width="3"/>
+  <path d="M195 318l-3 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M105 397l-6 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M939 332l1 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M947 361l-3 -9" stroke="#cde654" stroke-width="3"/>
+  <path d="M73 389l1 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M12 342l-6 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M347 315l2 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M1010 367l-1 -9" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M934 361l-4 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M857 307l2 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M1093 321l4 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M1157 371l3 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M201 389l-2 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M133 341l-7 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M123 287l0 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1005 334l-7 -4" stroke="#82c049" stroke-width="3"/>
+  <path d="M869 324l-1 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M910 365l3 -11" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1058 330l-6 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M31 339l-3 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M1140 342l4 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M144 295l-1 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M396 382l-5 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1141 352l4 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M280 356l-4 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M395 323l-6 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M523 298l-6 -4" stroke="#82c049" stroke-width="3"/>
+  <path d="M380 344l-4 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M331 373l-6 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M464 284l-3 -3" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M102 321l3 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M978 379l-2 -9" stroke="#cde654" stroke-width="3"/>
+  <path d="M548 397l-1 -9" stroke="#82c049" stroke-width="3"/>
+  <path d="M117 386l-7 -10" stroke="#429f63" stroke-width="3"/>
+  <path d="M492 356l-5 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1007 369l3 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M20 380l0 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1083 337l-4 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M491 362l5 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M496 402l0 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M1052 344l1 -5" stroke="#82c049" stroke-width="3"/>
+  <path d="M950 300l1 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M891 358l5 -6" stroke="#cde654" stroke-width="3"/>
+  <path d="M325 327l0 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M23 281l-7 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M154 300l0 -9" stroke="#82c049" stroke-width="3"/>
+  <path d="M1061 304l-3 -7" stroke="#429f63" stroke-width="3"/>
+  <path d="M227 330l-2 -12" stroke="#82c049" stroke-width="3"/>
+  <path d="M945 366l0 -4" stroke="#82c049" stroke-width="3"/>
+  <path d="M942 280l1 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M987 381l-1 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M35 280l-7 -12" stroke="#82c049" stroke-width="3"/>
+  <path d="M892 354l-4 -8" stroke="#82c049" stroke-width="3"/>
+  <path d="M456 306l2 -5" stroke="#82c049" stroke-width="3"/>
+  <path d="M199 362l4 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M65 323l0 -11" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M983 339l1 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M307 299l4 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M1127 334l-4 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M419 349l2 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M466 364l-6 -8" stroke="#82c049" stroke-width="3"/>
+  <path d="M151 372l-4 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M876 320l-6 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M343 358l1 -9" stroke="#82c049" stroke-width="3"/>
+  <path d="M441 311l-2 -7" stroke="#82c049" stroke-width="3"/>
+  <path d="M334 287l-2 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M1066 355l-2 -9" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M907 393l1 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M927 372l-3 -7" stroke="#cde654" stroke-width="3"/>
+  <path d="M859 280l-6 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M478 287l-2 -5" stroke="#429f63" stroke-width="3"/>
+  <path d="M15 354l0 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M137 284l-5 -9" stroke="#82c049" stroke-width="3"/>
+  <path d="M1148 351l0 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1120 308l1 -3" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M55 308l-1 -6" stroke="#429f63" stroke-width="3"/>
+  <path d="M24 309l5 -12" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M867 379l-7 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M471 313l5 -10" stroke="#82c049" stroke-width="3"/>
+  <path d="M1019 298l-4 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M170 324l5 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1109 280l2 -6" stroke="#cde654" stroke-width="3"/>
+  <path d="M433 326l5 -12" stroke="#429f63" stroke-width="3"/>
+  <path d="M117 381l-5 -8" stroke="#82c049" stroke-width="3"/>
+  <path d="M433 319l-6 -6" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M132 395l-6 -6" stroke="#82c049" stroke-width="3"/>
+  <path d="M376 403l-4 -7" stroke="#429f63" stroke-width="3"/>
+  <path d="M1010 380l2 -5" stroke="#82c049" stroke-width="3"/>
+  <path d="M238 292l4 -9" stroke="#429f63" stroke-width="3"/>
+  <path d="M1177 367l0 -11" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M477 367l3 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M1095 358l-5 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M30 343l-4 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1104 381l-6 -3" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1084 357l3 -4" stroke="#429f63" stroke-width="3"/>
+  <path d="M352 385l-5 -9" stroke="#cde654" stroke-width="3"/>
+  <path d="M339 380l4 -8" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M997 380l-1 -5" stroke="#429f63" stroke-width="3"/>
+  <path d="M268 369l0 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M435 311l0 -10" stroke="#82c049" stroke-width="3"/>
+  <path d="M416 331l-3 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M953 319l5 -4" stroke="#cde654" stroke-width="3"/>
+  <path d="M44 289l-2 -8" stroke="#429f63" stroke-width="3"/>
+  <path d="M466 322l4 -6" stroke="#429f63" stroke-width="3"/>
+  <path d="M113 288l1 -10" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M296 362l-7 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M271 306l-4 -12" stroke="#cde654" stroke-width="3"/>
+  <path d="M392 336l-5 -11" stroke="#429f63" stroke-width="3"/>
+  <path d="M518 388l-7 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M348 357l-6 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M1083 330l3 -11" stroke="#cde654" stroke-width="3"/>
+  <path d="M393 368l-5 -10" stroke="#82c049" stroke-width="3"/>
+  <path d="M915 308l-6 -11" stroke="#82c049" stroke-width="3"/>
+  <path d="M867 343l-5 -7" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M1176 338l-5 -10" stroke="#429f63" stroke-width="3"/>
+  <path d="M192 380l3 -10" stroke="#429f63" stroke-width="3"/>
+  <path d="M158 339l-7 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M333 300l-2 -5" stroke="#cde654" stroke-width="3"/>
+  <path d="M1026 303l-5 -5" stroke="#82c049" stroke-width="3"/>
+  <path d="M228 324l5 -3" stroke="#cde654" stroke-width="3"/>
+  <path d="M1040 317l-1 -12" stroke="#429f63" stroke-width="3"/>
+  <path d="M1076 292l-4 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M299 390l1 -10" stroke="#cde654" stroke-width="3"/>
+  <path d="M445 297l-6 -3" stroke="#82c049" stroke-width="3"/>
+  <path d="M402 329l0 -5" stroke="#429f63" stroke-width="3"/>
+  <path d="M912 298l0 -4" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M109 310l0 -8" stroke="#82c049" stroke-width="3"/>
+  <path d="M310 312l3 -5" stroke="#f2ed72" stroke-width="3"/>
+  <path d="M950 345l2 -8" stroke="#cde654" stroke-width="3"/>
+  <path d="M917 393l5 -9" stroke="#429f63" stroke-width="3"/>
+  <g color="#ffdb41">
+    <g transform="translate(494 346) rotate(6) scale(0.72)">
+      <g class="breeze" style="animation-delay:-3.01s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(30 406) rotate(-8) scale(1.14)">
+      <g class="breeze" style="animation-delay:-4.42s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(303 345) rotate(11) scale(0.71)">
+      <g class="breeze" style="animation-delay:-3.58s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(172 383) rotate(-15) scale(0.98)">
+      <g class="breeze" style="animation-delay:-3.82s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(510 292) rotate(24) scale(0.34)">
+      <g class="breeze" style="animation-delay:-2.88s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(1188 406) rotate(-16) scale(1.14)">
+      <g class="breeze" style="animation-delay:-1.20s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(964 319) rotate(-23) scale(0.53)">
+      <g class="breeze" style="animation-delay:-1.66s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(882 394) rotate(-10) scale(1.06)">
+      <g class="breeze" style="animation-delay:-1.97s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(231 327) rotate(-21) scale(0.58)">
+      <g class="breeze" style="animation-delay:-3.66s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(296 386) rotate(1) scale(1.0)">
+      <g class="breeze" style="animation-delay:-3.64s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(1045 385) rotate(23) scale(0.99)">
+      <g class="breeze" style="animation-delay:-1.60s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(461 394) rotate(-5) scale(1.06)">
+      <g class="breeze" style="animation-delay:-3.14s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(1072 398) rotate(23) scale(1.08)">
+      <g class="breeze" style="animation-delay:-1.28s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(235 344) rotate(-7) scale(0.7)">
+      <g class="breeze" style="animation-delay:-3.81s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(532 368) rotate(21) scale(0.87)">
+      <g class="breeze" style="animation-delay:-2.86s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(1089 349) rotate(12) scale(0.74)">
+      <g class="breeze" style="animation-delay:-1.24s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(66 401) rotate(-1) scale(1.11)">
+      <g class="breeze" style="animation-delay:-4.24s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(875 389) rotate(-9) scale(1.02)">
+      <g class="breeze" style="animation-delay:-1.91s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(1000 348) rotate(-18) scale(0.73)">
+      <g class="breeze" style="animation-delay:-1.52s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(1101 390) rotate(6) scale(1.03)">
+      <g class="breeze" style="animation-delay:-1.24s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(895 355) rotate(-14) scale(0.78)">
+      <g class="breeze" style="animation-delay:-1.81s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(411 305) rotate(-15) scale(0.43)">
+      <g class="breeze" style="animation-delay:-3.20s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(1178 381) rotate(24) scale(0.96)">
+      <g class="breeze" style="animation-delay:-1.11s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(956 333) rotate(1) scale(0.63)">
+      <g class="breeze" style="animation-delay:-1.68s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(9 329) rotate(-16) scale(0.6)">
+      <g class="breeze" style="animation-delay:-4.47s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(914 399) rotate(-24) scale(1.09)">
+      <g class="breeze" style="animation-delay:-1.96s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(519 323) rotate(2) scale(0.56)">
+      <g class="breeze" style="animation-delay:-3.02s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(343 354) rotate(0) scale(0.77)">
+      <g class="breeze" style="animation-delay:-3.39s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(461 400) rotate(-13) scale(1.1)">
+      <g class="breeze" style="animation-delay:-3.18s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(1178 305) rotate(10) scale(0.43)">
+      <g class="breeze" style="animation-delay:-1.07s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(256 386) rotate(-24) scale(1.0)">
+      <g class="breeze" style="animation-delay:-3.75s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(1013 375) rotate(17) scale(0.92)">
+      <g class="breeze" style="animation-delay:-1.53s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(395 388) rotate(18) scale(1.01)">
+      <g class="breeze" style="animation-delay:-3.28s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(1182 385) rotate(-19) scale(0.99)">
+      <g class="breeze" style="animation-delay:-1.22s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(303 333) rotate(21) scale(0.63)">
+      <g class="breeze" style="animation-delay:-3.50s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(174 329) rotate(-10) scale(0.6)">
+      <g class="breeze" style="animation-delay:-4.02s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(22 322) rotate(-21) scale(0.55)">
+      <g class="breeze" style="animation-delay:-4.44s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(1086 402) rotate(4) scale(1.11)">
+      <g class="breeze" style="animation-delay:-1.36s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(376 373) rotate(-1) scale(0.91)">
+      <g class="breeze" style="animation-delay:-3.38s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(1097 330) rotate(-19) scale(0.61)">
+      <g class="breeze" style="animation-delay:-1.41s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(413 324) rotate(-3) scale(0.56)">
+      <g class="breeze" style="animation-delay:-3.27s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffd8e4">
+    <g transform="translate(440 369) rotate(5) scale(0.88)">
+      <g class="breeze" style="animation-delay:-3.08s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(468 384) rotate(-23) scale(0.99)">
+      <g class="breeze" style="animation-delay:-2.96s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(498 329) rotate(7) scale(0.6)">
+      <g class="breeze" style="animation-delay:-3.12s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ff8189">
+    <g transform="translate(450 392) rotate(12) scale(1.04)">
+      <g class="breeze" style="animation-delay:-3.25s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fffdf0">
+    <g transform="translate(506 362) rotate(-12) scale(0.83)">
+      <g class="breeze" style="animation-delay:-2.89s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#ffdb41">
+    <g transform="translate(400 399) rotate(8) scale(1.09)">
+      <g class="breeze" style="animation-delay:-3.39s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <g color="#fe8059">
+    <g transform="translate(894 310) rotate(5) scale(0.46)">
+      <g class="breeze" style="animation-delay:-1.94s">
+        <use href="#daisy"/>
+      </g>
+    </g>
+  </g>
+  <path d="M534 136q13-5 22 7 6-14 19-15m-5-16q8-3 14 5 3-9 12-10m22-23q10-2 15 7 5-10 12-9" fill="none" stroke="#40778e" stroke-width="3" stroke-linecap="round"/>
+</svg>
